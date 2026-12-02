@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Register for {{ event.title }}{% endblock %}
+{% block content %}
+<section class="form-page"><a class="back-link" href="{{ url_for('event_detail', event_id=event.id) }}">← Back to event</a><div class="form-intro"><div class="eyebrow dark">YOU'RE ALMOST IN</div><h1>Save your <em>spot.</em></h1><p>Register for <strong>{{ event.title }}</strong>. Please use your correct college details.</p></div>
+<form class="form-card" method="post">
+  <div class="form-top"><div><span class="eyebrow dark">STUDENT DETAILS</span><h2>Tell us about you.</h2></div><span class="step-pill">01 / 01</span></div>
+  <div class="form-grid">
+    <label>Full name<input name="student_name" required minlength="2" placeholder="e.g. Aarya Sharma" value="{{ data.get('student_name','') }}"></label>
+    <label>PRN / Student ID<input name="prn" required placeholder="Your college PRN" value="{{ data.get('prn','') }}"></label>
+    <label>Email address<input type="email" name="email" required placeholder="you@example.com" value="{{ data.get('email','') }}"></label>
+    <label>Mobile number<input type="tel" name="phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" value="{{ data.get('phone','') }}"></label>
+    <label>Department<input name="department" required placeholder="e.g. Mechatronics" value="{{ data.get('department','') }}"></label>
+    <label>Year of study<select name="year_of_study" required><option value="">Select year</option>{% for y in ['First Year','Second Year','Third Year','Final Year'] %}<option {% if data.get('year_of_study')==y %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="form-event-note"><span>✳</span><div><b>{{ event.title }}</b><small>{{ event.event_date }} · {{ event.event_time }} · {{ event.venue }}</small></div></div>
+  <button class="button button-dark full" type="submit">Confirm my registration <span>↗</span></button><p class="privacy-note">By registering, you confirm that the information above is accurate.</p>
+</form></section>
+{% endblock %}

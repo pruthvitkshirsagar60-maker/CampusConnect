@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<section class="inner-hero"><a class="back-link" href="{{ url_for('index') }}">← Back to all events</a><div class="eyebrow dark">{{ event.category }} EXPERIENCE</div><h1>{{ event.title }}</h1><p class="lead">{{ event.description }}</p>
+<div class="detail-layout"><div class="detail-panel"><div><small>DATE & TIME</small><strong>{{ event.event_date }} · {{ event.event_time }}</strong></div><div><small>LOCATION</small><strong>{{ event.venue }}</strong></div><div><small>AVAILABLE SEATS</small><strong>{{ [event.capacity - event.registered, 0]|max }} of {{ event.capacity }}</strong></div></div>
+<div class="register-panel"><span class="eyebrow dark">SAVE YOUR SPOT</span><h2>Be part of it.</h2><p>Registration is free. Complete the short form to reserve your place.</p>{% if event.registered < event.capacity %}<a class="button button-dark full" href="{{ url_for('register', event_id=event.id) }}">Register now <span>↗</span></a>{% else %}<button class="button button-disabled full" disabled>Fully booked</button>{% endif %}<small class="muted">One registration per student for this event.</small></div></div></section>
+{% endblock %}
