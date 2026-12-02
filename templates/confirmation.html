@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Registration confirmed{% endblock %}
+{% block content %}
+<section class="success-page"><div class="success-icon">✓</div><div class="eyebrow dark">REGISTRATION CONFIRMED</div><h1>You're <em>on the list.</em></h1><p class="lead">Your place is reserved. Keep this confirmation for your records.</p>
+<div class="ticket"><div class="ticket-head"><span>CAMPUSCONNECT</span><span>ENTRY PASS</span></div><div class="ticket-body"><small>EVENT</small><h2>{{ registration.title }}</h2><div class="ticket-details"><div><small>NAME</small><b>{{ registration.student_name }}</b></div><div><small>DATE</small><b>{{ registration.event_date }}</b></div><div><small>TIME</small><b>{{ registration.event_time }}</b></div><div><small>VENUE</small><b>{{ registration.venue }}</b></div></div></div><div class="ticket-code"><small>YOUR REGISTRATION ID</small><strong>{{ registration.registration_code }}</strong><span>Present this ID at the event desk.</span></div></div>
+<a class="button button-dark" href="{{ url_for('index') }}">Back to events ↗</a><button class="button button-outline" onclick="window.print()">Print confirmation</button></section>
+{% endblock %}

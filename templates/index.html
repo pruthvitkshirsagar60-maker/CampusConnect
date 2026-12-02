@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Discover campus events{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS. YOUR MOMENT.</div>
+    <h1>Make your<br><em>next move</em><br>memorable.</h1>
+    <p class="hero-text">Discover what's happening on campus. Find your people, try something new and save your spot in seconds.</p>
+    <a class="button button-light" href="#events">Explore events <span>↓</span></a>
+    <div class="hero-note"><div class="avatar-stack"><i>R</i><i>C</i><i>+</i></div><span>One campus. Endless possibilities.</span></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-card card-top"><span>UP NEXT</span><b>Ideas become<br>real things.</b><small>CREATE · CONNECT · COMPETE</small></div><div class="hero-sticker">✳</div><div class="hero-card card-bottom"><span>THE CAMPUS CALENDAR</span><b>Don't just hear<br>about it later.</b><small>BE THERE.</small></div><div class="hero-number">01<span> / 05</span></div></div>
+</section>
+<section class="event-section" id="events">
+  <div class="section-heading"><div><div class="eyebrow dark">THE CAMPUS CALENDAR</div><h2>Find your <em>thing.</em></h2></div><p>From big ideas to big celebrations,<br>there's a place for you here.</p></div>
+  <div class="filter-row"><div class="filter-label">UPCOMING EXPERIENCES <span>{{ events|length }} EVENTS</span></div><input id="eventSearch" class="search-box" type="search" placeholder="Search events..." aria-label="Search events"></div>
+  <div class="event-grid" id="eventGrid">
+    {% for event in events %}
+    <article class="event-card" data-search="{{ (event.title ~ ' ' ~ event.category ~ ' ' ~ event.description)|lower }}">
+      <div class="event-visual visual-{{ loop.index0 % 5 }}"><span class="event-category">{{ event.category }}</span><span class="visual-symbol">{% if loop.index0 % 5 == 0 %}⌁{% elif loop.index0 % 5 == 1 %}⌘{% elif loop.index0 % 5 == 2 %}✳{% elif loop.index0 % 5 == 3 %}♫{% else %}✦{% endif %}</span><span class="visual-index">0{{ loop.index }}</span></div>
+      <div class="event-info"><div class="event-date">{{ event.event_date }} <span>·</span> {{ event.event_time }}</div><h3>{{ event.title }}</h3><p>{{ event.description }}</p>
+        <div class="event-meta"><span>⌖ {{ event.venue }}</span><span>{{ event.registered }}/{{ event.capacity }} seats</span></div>
+        <a class="text-link" href="{{ url_for('event_detail', event_id=event.id) }}">View event <b>↗</b></a>
+      </div>
+    </article>
+    {% else %}<div class="empty-state">No events have been published yet. Check back soon.</div>{% endfor %}
+  </div>
+  <div class="no-results" id="noResults" hidden>No events match your search. Try another keyword.</div>
+</section>
+<section class="bottom-cta"><div><div class="eyebrow">YOUR CAMPUS IS CALLING</div><h2>Show up. Stand out.<br><em>Make it count.</em></h2></div><a href="#events" class="button button-dark">Find an event ↗</a></section>
+{% endblock %}
